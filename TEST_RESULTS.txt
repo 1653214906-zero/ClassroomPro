@@ -1,0 +1,17 @@
+test_01_independent_clients_issue_and_login (test_online_shared.SharedTest.test_01_independent_clients_issue_and_login) ... ok
+test_02_sign_in_immediately_visible_to_teacher (test_online_shared.SharedTest.test_02_sign_in_immediately_visible_to_teacher) ... ok
+test_03_reset_revokes_existing_remote_session (test_online_shared.SharedTest.test_03_reset_revokes_existing_remote_session) ... ok
+test_04_server_restart_keeps_remote_access_code (test_online_shared.SharedTest.test_04_server_restart_keeps_remote_access_code) ... ok
+test_05_old_backup_import_preserves_access_code (test_online_shared.SharedTest.test_05_old_backup_import_preserves_access_code) ... ok
+test_06_import_refuses_overwrite_and_other_roster (test_online_shared.SharedTest.test_06_import_refuses_overwrite_and_other_roster) ... ok
+test_07_anonymous_health_and_role_isolation (test_online_shared.SharedTest.test_07_anonymous_health_and_role_isolation) ... ok
+test_01_health_and_ingress (test_railway_deploy.RailwayTest.test_01_health_and_ingress) ... ok
+test_02_real_shared_database_demo (test_railway_deploy.RailwayTest.test_02_real_shared_database_demo) ... ok
+test_03_invalid_password_and_missing_dir_rejected (test_railway_deploy.RailwayTest.test_03_invalid_password_and_missing_dir_rejected) ... ok
+test_04_57_students_same_nat_can_login (test_railway_deploy.RailwayTest.test_04_57_students_same_nat_can_login) ... ok
+test_05_other_roster_rejected (test_railway_deploy.RailwayTest.test_05_other_roster_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 5.985s
+
+OK
