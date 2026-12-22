@@ -87,7 +87,7 @@ class Context:
             self.failures[key]=prev+[now]; return True
 
 class Handler(PortalMixin,BaseHTTPRequestHandler):
-    server_version="ClassroomPro/5.2"
+    server_version="ClassroomPro/5.3"
     def log_message(self,*args): pass # 请求 URL、身份和口令不写日志
     @property
     def secure_cookie(self):
@@ -132,6 +132,7 @@ class Handler(PortalMixin,BaseHTTPRequestHandler):
         groups=[("工作空间",[("统一门户","/home"),("课堂签到","/"),("学生个人中心","/me"),("我的行动计划","/my-plan"),("我的教学任务","/my-tasks"),("日常签到","/daily"),("班级名单","/class-roster")])]
         if self.session["teacher"]:
             groups.extend([("教学管理",[("教学行动中心","/action-center"),("教师工作台","/teacher"),("课程管理","/courses"),("教学课表","/schedule"),("学生账户","/accounts"),("请假审批","/leave"),("教学公告","/notices"),("教学任务","/tasks")]),("统计与运维",[("策略沙盘与复盘","/lab"),("学期考勤对账","/reconcile"),("考勤洞察","/insights"),("证据核验","/evidence"),("数据中心","/data"),("审计记录","/audit"),("系统维护","/system")])])
+            if hasattr(self.server,"roster_root"):groups.append(("班级管理",[("名单管理","/roster-admin")]))
         else:groups.append(("服务",[("教师工作台","/teacher"),("学生登录","/student-account")]))
         groups.append(("帮助",[("使用指南","/guide")]))
         nav_html="".join('<div class="group">'+e(label)+'</div>'+"".join(f'<a class="{"active" if self.route==path else ""}" href="{path}">{e(name)}</a>' for name,path in items) for label,items in groups)

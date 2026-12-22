@@ -82,7 +82,7 @@ class PortalMixin:
             sid=d.get("sid","").strip();code=d.get("code","").strip()
             # A classroom Wi-Fi may share one NAT address for all 57 learners:
             # permit the class-sized burst, while limiting guesses per account.
-            allowed = (len(sid)==12 and sid.isascii() and sid.isdecimal()
+            allowed = (1<=len(sid)<=30 and sid.isascii() and sid.isdecimal()
                        and self.ctx.permitted(("student-login",self.client_ip),120)
                        and self.ctx.permitted(("student-login-account",sid),8))
             who=campus.authenticate(db,sid,code) if allowed else None
@@ -258,7 +258,7 @@ class PortalMixin:
         self.route="/accounts";rs=campus.roster(self.ctx.db);query=self.query.get("q","")
         out=head("学生账户","高熵随机访问码只展示一次；数据库仅保存摘要，重新发放立即撤销旧会话。")+msg(message)
         mode_info=("<b>联机共享服务器 "+e(self.ctx.instance_id)+"</b>：请将同一个浏览器网址和访问码单独交付给学生。不同设备无需安装软件。" if self.ctx.cloud else "<b>单机离线模式：</b>此处生成的访问码只在当前电脑的数据库中有效，不能在其他电脑各自启动的离线版中登录。")
-        out+=card("<h2>访问范围</h2><p>"+mode_info+"</p>")
+        out+=card("<h2>访问范围</h2><p>"+mode_info+"</p>"+(link("导入 / 管理班级名单","/roster-admin") if hasattr(self.server,"roster_root") else ""))
         if issued:out+=card('<h2>本次新发放访问码</h2><p>学号 '+e(issued[0])+'。请立即单独交付给该学生，不要公开投影或截图共享。</p><code class="access-code">'+e(issued[1])+'</code><p>离开页面后不可查询此码。请勿刷新重提交；遗失时重新发放。</p>',"secret-card")
         cs=campus.courses(self.ctx.db,True)
         batch=self.form("/account-batch",select("范围","cid",[("","全体登记学生")]+[(c["id"],c["name"]) for c in cs]).replace('<select name="cid" required>','<select name="cid">')+b("批量开通未开通账户并下载访问码"))

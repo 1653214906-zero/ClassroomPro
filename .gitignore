@@ -6,3 +6,13 @@ __pycache__/
 .env*
 student.csv
 *backup*
+
+# Private data never belongs in source repositories.
+*.csv
+!app/demo_roster.csv
+!app/tests/mobile_demo.csv
+!app/tests/demo_duplicate.csv
+*.xlsx
+*.xls
+*Private_Roster*
+active_class.json

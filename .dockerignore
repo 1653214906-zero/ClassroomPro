@@ -6,3 +6,8 @@
 app/tests
 *.zip
 验收*
+**/*Private_Roster*
+**/*.xlsx
+**/*.xls
+**/student.csv
+**/active_class.json
